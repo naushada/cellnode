@@ -20,6 +20,9 @@ Verification: **T** automated test, **B** bench measurement, **P** pilot site, *
 | MEA-05 | A reading that is impossible or missing 3 times running MUST be treated as a sensor fault (IF-DAT-09). | T |
 | MEA-06 | The sensor MUST be powered only while measuring. | B |
 | MEA-07 | Every reading MUST carry the time it was taken, held as `std::chrono` types in the firmware. | T, R |
+| MEA-08 | Tank height (object 3435, resource 1) and mounting offset are set for each tank at the server, not on the setup page. Neither is assumed. | T, R |
+| MEA-09 | Until the tank height is set, the device MUST NOT send a level or percentage, MUST report that the tank is not set up, and MUST show the measured distance on the setup page. | T |
+| MEA-10 | An echo closer than the sensor's blind zone MUST be reported as full, and raise the high-level alert, not as a sensor fault. A missing echo is still a fault. | T, B |
 
 ## 3. When to report
 
@@ -65,6 +68,7 @@ Verification: **T** automated test, **B** bench measurement, **P** pilot site, *
 | BAT-03 | A booster MUST supply the modem within its voltage range during 2 A bursts, and be off when the modem is off. | B |
 | BAT-04 | Battery percent MUST be worked out from energy used as well as voltage, because LiFePO4 voltage stays nearly flat. | T, B |
 | BAT-05 | The pack MUST be protected against short circuit, over-discharge and reversed fitting. | R, B |
+| BAT-06 | After a battery change the energy used MUST start again from zero, declared on the setup page or by a server command. | T |
 
 **Budget** *(estimate, to be measured; drawn from the cells, including booster loss)*
 
@@ -94,5 +98,5 @@ measurement. Intervals of 1 and 5 minutes are for mains devices.
 
 1. PWR-01 (2 years) is not met with the on-change default on a tank in daily use. Measure energy per report first, then change the life target, the default or the power source. Also get self-discharge against temperature from the cell maker.
 2. Level accuracy buyers need (MEA-04).
-3. Mounting offset: is it a setting, and where is it entered?
+3. The blind zone of each sensor type, and whether it can tell a full tank from a blocked sensor.
 4. Whether three cells fit the case design in spec 008. Confirm the budget on the bench.

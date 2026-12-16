@@ -35,14 +35,14 @@ Verification: **L** lab test, **B** bench test, **P** pilot site, **R** review.
 | ID | Requirement | Verify |
 |---|---|---|
 | ME-ENV-01 | The assembled case MUST meet IP65 and SHOULD meet IP67 (IEC 60529). A submersible probe MUST meet IP68. | L |
-| ME-ENV-02 | It MUST work from -10 to +70 °C inside the case *(provisional)*, in direct sun (IEC 60068-2-1, 2-2). | L |
+| ME-ENV-02 | The electronics MUST work from -10 to +70 °C inside the case *(provisional)*, in direct sun (IEC 60068-2-1, 2-2). | L |
 | ME-ENV-03 | It MUST survive damp heat cycling without water collecting inside (IEC 60068-2-30), using a vent membrane. | L |
 | ME-ENV-04 | Plastics, straps and labels MUST be UV stable for 5 years outdoors *(provisional)*. | L, R |
 | ME-ENV-05 | Mounting MUST hold in 150 km/h wind *(provisional)* and have a separate safety tether. | L |
 | ME-ENV-06 | No connection may open or work loose under vibration (IEC 60068-2-6). | L |
 | ME-ENV-07 | External sensor, antenna and Ethernet lines MUST have surge protection (IEC 61000-4-5). Direct lightning strike is out of scope. | L |
 | ME-ENV-08 | No cable or antenna may be exposed where animals can easily damage it. | R, P |
-| ME-ENV-09 | The battery MUST stay within its maker's temperature limits on a rooftop in summer. | B, P |
+| ME-ENV-09 | The battery MUST stay within its maker's limits for charge, discharge and storage temperature on a rooftop in summer, by the choice of cell, its place in the case or a sun shield. | B, P |
 
 ## 5. Service
 

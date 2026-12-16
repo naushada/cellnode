@@ -27,6 +27,7 @@ measurement, **R** review.
 | IF-SEC-07 | The server MUST bind the endpoint name to the PSK identity and reject a registration that uses another device's name. | T |
 | IF-SEC-08 | The server MUST NOT move a session to a new address until a record from it passes authentication and replay checks (RFC 9146 section 6). | T |
 | IF-SEC-09 | Device and server MUST never use a DTLS sequence number twice with the same keys, including after a power loss, restart or restore of a saved session. If this cannot be assured, they MUST make a new handshake. | T, B |
+| IF-SEC-10 | If the server does not answer over a saved session, the device MUST try one new handshake on the same link before treating the link as failed. | T |
 
 ## 3. Registration
 
@@ -74,8 +75,8 @@ measurement, **R** review.
 | IF-DAT-04 | The device MUST also report when the level crosses the high or low threshold. | T |
 | IF-DAT-05 | A reading not acknowledged by the server MUST be kept and sent later, oldest first, with its original time. | T |
 | IF-DAT-06 | The device MUST hold at least 7 days of unsent scheduled readings at intervals of 1800 s or more, and 24 hours at shorter ones *(provisional)*, dropping the oldest first. | T |
-| IF-DAT-07 | The server sets device time through `/3/0/13`. Readings taken before time is set MUST be sent with relative SenML time. | T |
-| IF-DAT-08 | The server MUST accept a repeated report without storing it twice. | T |
+| IF-DAT-07 | Our server MUST set device time through `/3/0/13` at registration. A reading taken before time is set MUST be sent with its true time once time is set, or marked as of unknown age if that cannot be worked out. | T |
+| IF-DAT-08 | Every reading MUST carry an identity that stays the same when it is sent again, and the server MUST store it only once. | T |
 | IF-DAT-09 | The device MUST detect a missing or faulty sensor, report it as a fault, and not send a level for it. | T, B |
 
 ## 6. Failures
@@ -123,6 +124,7 @@ its definition is published so third-party servers can use it.
 | 6 | Measure interval | RW | Integer, s | 900; 60 to 21600 |
 | 7 | Report mode | RW | Integer | 0 on-change (default); 1 periodic |
 | 8 | Change amount (on-change mode) | RW | Integer, percent of tank height | 10; 1 to 50 |
+| 9 | Mounting offset, one value per sensor input | RW | Integer, multiple, cm | 0; 0 to 1000 |
 
 | ID | Requirement | Verify |
 |---|---|---|
@@ -134,6 +136,8 @@ its definition is published so third-party servers can use it.
 | IF-SET-06 | A mains-powered device MUST stay reachable, sending keep-alives often enough that the server can send to it at any time. It MUST report its power source in `/3/0/6`, and a change of source MUST update the registration mode. | T, B |
 | IF-SET-07 | A battery device MUST reject a report interval of 60 or 300 s with 4.00. | T |
 | IF-SET-08 | A mains device that changes to battery with such an interval MUST use 1800 s, keep the stored setting, and report the value in use. | T |
+| IF-SET-09 | A battery device MUST reject a measure interval under 300 s and a lifetime under 21600 s *(provisional)* with 4.00. | T |
+| IF-SET-10 | In on-change mode the report interval used by IF-SET-03 is 21600 s. | T |
 
 ## 10. Command queue (our server)
 

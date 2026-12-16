@@ -43,6 +43,7 @@ Verification: **T** automated test, **B** bench test, **P** pilot site, **R** re
 | PAGE-08 | It MUST support WPA2 and WPA3 personal networks on 2.4 GHz, and say that other kinds are not supported. | B |
 | PAGE-09 | Saving MUST try the network and show success or the reason for failure without dropping the phone's connection, or show it when the phone rejoins. | B |
 | PAGE-10 | The user MUST be able to remove the stored network. | T |
+| PAGE-17 | The page MUST let the user declare that a new battery has been fitted (BAT-06). | T |
 
 ## 6. Safety
 

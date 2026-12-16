@@ -80,9 +80,10 @@ For a unit that cannot reach its server. The local setup page is described in sp
 |---|---|---|
 | UPD-14 | The local setup page MUST accept a firmware file, and apply the same checks and safe installation as a server update (UPD-04, UPD-05, UPD-07 to UPD-09, UPD-11). | T, B |
 | UPD-15 | A local upload MUST NOT install an image older than the running one. | T |
-| UPD-16 | A locally uploaded image MUST be kept only after it starts, runs the setup page and takes a measurement without crashing; a server connection is not required. Otherwise the device MUST return to the previous image. | T, B |
+| UPD-16 | A locally uploaded image MUST be kept only after it starts, runs the setup page and takes a measurement, or detects a sensor fault, without crashing; a server connection is not required. Otherwise the device MUST return to the previous image. | T, B |
 | UPD-17 | The page MUST show the running version and the result of an upload. The setup network MUST NOT stop for being idle during an upload or installation. | T |
 | UPD-18 | The device MUST report the new version and that it was uploaded locally when it next reaches the server. | T |
+| UPD-19 | Until a locally uploaded image has reached the server, the setup page MUST offer a return to the previous image, and the security level (UPD-08) MUST NOT rise. This return is the exception to UPD-15. | T, B |
 
 ## 6. Energy and data
 
