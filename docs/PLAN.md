@@ -45,6 +45,9 @@ No prices, costs or margins are stored in this repo.
 - Configuration changes and firmware updates are delivered at the next report.
 - Per-device keys; DTLS on every cloud exchange; signed firmware and encrypted flash.
 - Readings are stored and re-sent if there is no coverage.
+- Installs on an existing tank without cutting or drilling, by one person, in 15 minutes.
+- One main board and firmware for all sites. The sensor module (ultrasonic, radar or pressure) is chosen
+  per site and selected by configuration.
 - Firmware reports its version and supported object versions at registration.
 - The server address and keys are settings; the device can register to any server that meets the published
   requirements (LwM2M 1.2.x, DTLS 1.2 with per-device key, published object definitions).
@@ -103,7 +106,7 @@ tank sensor -> ESP32-C3/C6 -> Ethernet | Wi-Fi | Cat-1 bis -> CoAP/DTLS (LwM2M) 
 | Modem | Cat-1 bis, EC800 or A7670 class (pre-certified, India bands) |
 | SIM | M2M SIM, soldered or holder |
 | Ethernet | SPI controller (W5500 class) with socket, power switched |
-| Sensor | Sealed ultrasonic, or submersible pressure probe |
+| Sensor | Plug-in module: ultrasonic or radar (plastic tanks), pressure (concrete tanks and sumps) |
 | Battery | See below |
 | Case | Weatherproof, for a rooftop |
 | Board | Our own two or four layer PCB |
@@ -132,7 +135,8 @@ Each phase starts only when the previous one passes its test.
 | Risk | Response |
 |---|---|
 | Weak signal at the tank, especially underground | Survey sites in Phase 0; external antenna option |
-| Ultrasonic sensor fails from condensation | Try both sensor types in Phase 1 |
+| Ultrasonic sensor fails from condensation | Try the sensor types in Phase 1 |
+| Radar does not read reliably through a lid, costs too much, or its license is unsuitable | Test, quote and check the license before committing; ultrasonic in an existing opening otherwise |
 | Battery life short of 2 years | Measure in Phase 1; bigger battery or fewer reports |
 | Certification delay or cost | Check in Phase 0; use pre-certified modules |
 | Heat on a rooftop damages the battery | Choose chemistry and case for it |
