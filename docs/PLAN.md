@@ -45,6 +45,10 @@ No prices, costs or margins are stored in this repo.
 - Configuration changes and firmware updates are delivered at the next report.
 - Per-device keys; DTLS on every cloud exchange; signed firmware and encrypted flash.
 - Readings are stored and re-sent if there is no coverage.
+- Firmware reports its version and supported object versions at registration.
+- The server address and keys are settings; the device can register to any server that meets the published
+  requirements (LwM2M 1.2.x, DTLS 1.2 with per-device key, published object definitions).
+- A change of server is started by the owner; a factory reset restores the default server.
 
 ### Network (WAN) priority
 
