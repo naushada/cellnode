@@ -60,8 +60,8 @@ Verification: **T** automated test, **B** bench measurement, **P** pilot site, *
 
 | ID | Requirement | Verify |
 |---|---|---|
-| BAT-01 | The battery MUST be two LiFePO4 32700 cells (3.2 V, 6000 mAh each) in parallel. | R |
-| BAT-02 | Cells MUST be from a traceable maker, carry BIS registration, and have their capacity checked on samples of each batch. | R, B |
+| BAT-01 | The battery MUST be three LiFePO4 32700 cells (3.2 V, 6000 mAh each) in parallel *(provisional, see open items)*. | R |
+| BAT-02 | Cells MUST be from a traceable maker, carry BIS registration, state their self-discharge and temperature limits, and have their capacity checked on samples of each batch. | R, B |
 | BAT-03 | A booster MUST supply the modem within its voltage range during 2 A bursts, and be off when the modem is off. | B |
 | BAT-04 | Battery percent MUST be worked out from energy used as well as voltage, because LiFePO4 voltage stays nearly flat. | T, B |
 | BAT-05 | The pack MUST be protected against short circuit, over-discharge and reversed fitting. | R, B |
@@ -70,28 +70,29 @@ Verification: **T** automated test, **B** bench measurement, **P** pilot site, *
 
 | Use per day | Assumption | mAh |
 |---|---|---|
-| 4 reports | 30 s at 150 mA on 3.8 V, 85% booster | 7.0 |
+| 10 reports | on-change: 30 s each at 150 mA on 3.8 V, 85% booster | 17.5 |
 | 96 measurements | 2 s at 40 mA, boosted | 2.9 |
 | Sleep | 30 µA | 0.7 |
-| **Total** | | **10.6** |
+| Cell self-discharge | 2% a month of 18,000 mAh | 11.8 |
+| Battery protection circuit | 5 µA | 0.1 |
+| **Total** | | **33.0** |
 
-Two years is about 7,700 mAh, or 11,100 mAh with a 30% reserve, against 12,000 mAh fitted. Threshold reports
-and weak signal add to it.
+The default is on-change, so life depends on how often the level moves by the change amount:
 
-**Shorter intervals on battery** *(estimates with the modem off between reports)*
+| Reports a day, 2% a month, no reserve | Example | Battery life on 18,000 mAh |
+|---|---|---|
+| 4 | level hardly moves | about 26 months |
+| 10 | one drain and refill, change amount 10% (default) | about 18 months |
+| 20 | one drain and refill, change amount 5% | about 12 months |
+| 48 | periodic every 30 minutes | about 6 months |
 
-| Report every | Battery life |
-|---|---|
-| 6 h | over 2 years |
-| 1 h | about 9 months |
-| 30 min | about 4.5 months |
-
-PWR-01 applies to the default settings only. On-change reports add to the budget. A change is noticed only at
-the next measurement. Intervals of 1 and 5 minutes are for mains devices.
+**PWR-01 (2 years) is met only at about 5 reports a day or fewer, and then with no reserve.** The time each report
+keeps the modem on is assumed, not measured, and dominates the result. A change is noticed only at the next
+measurement. Intervals of 1 and 5 minutes are for mains devices.
 
 ## 7. Open items
 
-1. Confirm the budget on the bench, including how often the level changes by the change amount at real sites.
+1. PWR-01 (2 years) is not met with the on-change default on a tank in daily use. Measure energy per report first, then change the life target, the default or the power source. Also get self-discharge against temperature from the cell maker.
 2. Level accuracy buyers need (MEA-04).
 3. Mounting offset: is it a setting, and where is it entered?
-4. Whether two cells fit the case design in spec 008.
+4. Whether three cells fit the case design in spec 008. Confirm the budget on the bench.

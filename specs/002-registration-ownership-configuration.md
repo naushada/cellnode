@@ -14,7 +14,7 @@ Verification: **T** automated test, **B** bench test, **R** review.
 | ID | Requirement | Verify |
 |---|---|---|
 | PRV-01 | Each device MUST get a unique serial, PSK identity and key, written at manufacture. | T, R |
-| PRV-02 | Factory data MUST also hold the default bootstrap server address and hardware calibration, and survive reset and update. | T |
+| PRV-02 | Factory data MUST also hold the default bootstrap server address and hardware calibration, and survive reset and update. The address is ours, or the customer's own server for an on-premises order. | T |
 | PRV-03 | Keys MUST be random per device, stored encrypted, never printed, logged or derived from the serial. | R, T |
 | PRV-04 | The label MUST carry the serial and a QR code that joins the setup network, with its name and password also in text. No device key is printed. | R, B |
 | PRV-05 | A device MUST NOT leave production until it has registered once with a test or production server. | R |
@@ -35,7 +35,7 @@ Verification: **T** automated test, **B** bench test, **R** review.
 
 | ID | Requirement | Verify |
 |---|---|---|
-| OWN-01 | The server address and keys MUST be changed only by the current server, never from the local setup page. | T |
+| OWN-01 | The server address and keys MUST be changed only by the current operator's bootstrap server, in a bootstrap session that the current management server triggers. Never from the local setup page. | T, I |
 | OWN-02 | The new server MUST be tried first. If the device cannot register within 3 attempts, it MUST return to the previous server. | T |
 | OWN-03 | A factory reset MUST restore the default server (spec 001, IF-RST-02). It does not release ownership at any server. | T |
 

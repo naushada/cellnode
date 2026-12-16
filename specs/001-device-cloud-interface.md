@@ -26,6 +26,7 @@ measurement, **R** review.
 | IF-SEC-06 | If the server does not support Connection ID, or the saved session fails, the device MUST make a new handshake and carry on. | T, I |
 | IF-SEC-07 | The server MUST bind the endpoint name to the PSK identity and reject a registration that uses another device's name. | T |
 | IF-SEC-08 | The server MUST NOT move a session to a new address until a record from it passes authentication and replay checks (RFC 9146 section 6). | T |
+| IF-SEC-09 | Device and server MUST never use a DTLS sequence number twice with the same keys, including after a power loss, restart or restore of a saved session. If this cannot be assured, they MUST make a new handshake. | T, B |
 
 ## 3. Registration
 
@@ -113,7 +114,7 @@ its definition is published so third-party servers can use it.
 
 | Resource | Name | Access | Type | Default and range *(provisional)* |
 |---|---|---|---|---|
-| 0 | Report interval (periodic mode) | RW | Integer, s | 21600; one of 60, 300, 1800, 3600, 21600. 60 and 300 on mains only |
+| 0 | Report interval (periodic mode) | RW | Integer, s | 1800; one of 60, 300, 1800, 3600, 21600. 60 and 300 on mains only |
 | 1 | Awake window | RW | Integer, s | 10; 5 to 120 |
 | 2 | Longest retry wait | RW | Integer, s | 21600; 900 to 86400 |
 | 3 | Sensor type, one value per sensor input | RW | Integer, multiple | 0 none; 1 ultrasonic; 2 radar; 3 pressure |
@@ -121,7 +122,7 @@ its definition is published so third-party servers can use it.
 | 5 | Setup network password | W | String | factory setup password; 8 to 63 characters |
 | 6 | Measure interval | RW | Integer, s | 900; 60 to 21600 |
 | 7 | Report mode | RW | Integer | 0 on-change (default); 1 periodic |
-| 8 | Change amount (on-change mode) | RW | Integer, percent of tank height | 5; 1 to 50 |
+| 8 | Change amount (on-change mode) | RW | Integer, percent of tank height | 10; 1 to 50 |
 
 | ID | Requirement | Verify |
 |---|---|---|
