@@ -1,6 +1,6 @@
 # 001: Device-to-cloud interface
 
-Status: **Approved** · Version 1.0 · 2026-12-16
+Status: **Approved** · Version 1.1 · 2026-12-16
 
 ## 1. Scope
 
@@ -31,12 +31,12 @@ measurement, **R** review.
 
 | ID | Requirement | Verify |
 |---|---|---|
-| IF-REG-01 | The device MUST register with `lwm2m=1.2`, its serial as endpoint name, UDP binding and queue mode. | T, I |
+| IF-REG-01 | The device MUST register with `lwm2m=1.2`, its serial as endpoint name, UDP binding, and queue mode when on battery. A mains-powered device MUST register without queue mode. | T, I |
 | IF-REG-02 | The registration MUST list every object instance, with the object version where it is not 1.0. | T, I |
 | IF-REG-03 | The device MUST report firmware version (`/3/0/3`), model (`/3/0/1`) and hardware version (`/3/0/18`). | T, I |
 | IF-REG-04 | The registration lifetime (`/1/0/1`) MUST be settable by the server, from 900 to 604800 s, default 86400 s *(provisional)*. The device MUST send an Update at each wake and register again if the server no longer knows it. | T |
 | IF-REG-05 | The device MUST support the LwM2M Bootstrap interface and direct server settings. | T, I |
-| IF-REG-06 | After sending, the device MUST stay awake to receive requests for 10 s *(provisional)* after the last message. | T, B |
+| IF-REG-06 | After sending, a battery-powered device MUST stay awake to receive requests for 10 s *(provisional)* after the last message. | T, B |
 | IF-REG-07 | The server MUST queue requests for a sleeping device and deliver them while it is awake. | T |
 
 ## 4. Objects
@@ -121,10 +121,11 @@ its definition is published so third-party servers can use it.
 | ID | Requirement | Verify |
 |---|---|---|
 | IF-SET-01 | The device MUST implement this object. A server without it MUST still receive reports at the default interval. | T, I |
-| IF-SET-02 | Between contacts the device MUST keep every WAN link off. | T, B |
+| IF-SET-02 | Between contacts a battery-powered device MUST keep every WAN link off. | T, B |
 | IF-SET-03 | The device MUST make contact after the report interval or 90% of the lifetime, whichever is shorter. | T |
 | IF-SET-04 | A threshold crossing (IF-DAT-04) MUST wake the link before the next contact is due. | T, B |
 | IF-SET-05 | A changed lifetime or interval MUST take effect before the device sleeps again, and the server is told the new lifetime in an Update. | T |
+| IF-SET-06 | A mains-powered device MUST stay reachable, sending keep-alives often enough that the server can send to it at any time. It MUST report its power source in `/3/0/6`, and a change of source MUST update the registration mode. | T, B |
 
 ## 10. Command queue (our server)
 
@@ -138,6 +139,7 @@ Settings and commands for a sleeping device wait at the server.
 | IF-QUE-04 | Once sending has started, removal MUST be refused. | T |
 | IF-QUE-05 | Each command MUST end as Done, Failed or Cancelled, and record who created or removed it and when. | T |
 | IF-QUE-06 | A command not delivered because the device slept again MUST return to Queued. | T |
+| IF-QUE-07 | Queued commands MUST be kept when a registration expires, and sent when the same device registers again. | T |
 
 ## 11. Factory reset
 
@@ -153,6 +155,9 @@ separately and take priority.
 | IF-RST-05 | Our server MUST ask for confirmation before queuing a reset, warning that network details will be lost. | T |
 
 ## 12. Open items
+
+Version 1.1 (2026-12-16): added IF-SET-06 and IF-QUE-07; limited IF-REG-01, IF-REG-06 and IF-SET-02 to
+match.
 
 Approved with these open. Close them before building the parts they affect.
 

@@ -12,4 +12,4 @@ Design and implementation follow the specs.
 
 | # | Spec | Status |
 |---|---|---|
-| 001 | [Device-to-cloud interface](001-device-cloud-interface.md) | Approved 1.0 |
+| 001 | [Device-to-cloud interface](001-device-cloud-interface.md) | Approved 1.1 |
