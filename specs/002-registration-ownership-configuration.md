@@ -13,10 +13,10 @@ Verification: **T** automated test, **B** bench test, **R** review.
 
 | ID | Requirement | Verify |
 |---|---|---|
-| PRV-01 | Each device MUST get a unique serial, PSK identity and key, and a local setup password, written at manufacture. | T, R |
+| PRV-01 | Each device MUST get a unique serial, PSK identity and key, written at manufacture. | T, R |
 | PRV-02 | Factory data MUST also hold the default bootstrap server address and hardware calibration, and survive reset and update. | T |
 | PRV-03 | Keys MUST be random per device, stored encrypted, never printed, logged or derived from the serial. | R, T |
-| PRV-04 | The label MUST carry the serial, a claim code and the setup password. The claim code MUST NOT reveal the key. | R |
+| PRV-04 | The label MUST carry the serial. No key or password is printed. | R |
 | PRV-05 | A device MUST NOT leave production until it has registered once with a test or production server. | R |
 
 ## 3. First registration
@@ -32,9 +32,19 @@ Verification: **T** automated test, **B** bench test, **R** review.
 
 | ID | Requirement | Verify |
 |---|---|---|
-| OWN-01 | The server address and keys MAY be changed only by the current server, or on the local setup page after a button press and the setup password. | T |
+| OWN-01 | The server address and keys MUST be changed only by the current server, never from the local setup page. | T |
 | OWN-02 | The new server MUST be tried first. If the device cannot register within 3 attempts, it MUST return to the previous server. | T |
 | OWN-03 | A factory reset MUST restore the default server (spec 001, IF-RST-02). It does not release ownership at any server. | T |
+
+## Local setup page
+
+| ID | Requirement | Verify |
+|---|---|---|
+| WEB-01 | A button press MUST start the device's own Wi-Fi and setup page, which stop after 5 minutes idle. By default the network has no password and uses OWE encryption. | T, B |
+| WEB-02 | The page MUST let the user choose a Wi-Fi network and enter its password, and show whether the server was reached. | T, B |
+| WEB-03 | The page MUST NOT show stored passwords or keys, or offer server settings. | T |
+| WEB-04 | The device's network name (default `cellnode-<serial>`) and password (default empty) MUST be settings with Lua defaults that the server can change. A set password uses WPA2 or WPA3 instead of OWE. | T |
+| WEB-05 | A long button press *(provisional: 10 s)* MUST start the setup network open and unencrypted, for phones that cannot join OWE, and the page MUST warn of this. It does not change stored settings. | T, B |
 
 ## 5. Keys and rotation
 
@@ -62,5 +72,7 @@ the key from the identity. The bootstrap server issues the separate device manag
 
 ## 7. Open items
 
-1. What may be changed on the local setup page (spec 5).
-2. How factory data is written and who holds the key records at the manufacturer.
+1. What else the local setup page shows (spec 5).
+2. Test OWE on the chosen chip's own network (ESP-IDF offers it in OWE-only mode) with real Android and iPhone
+   models.
+3. How factory data is written and who holds the key records at the manufacturer.

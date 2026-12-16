@@ -40,7 +40,7 @@ No prices, costs or margins are stored in this repo.
 - Measure tank level and report it, with battery and signal strength, 4 times a day.
 - Report sooner when the level crosses a low or high threshold.
 - At least 2 years on one battery fit.
-- Local setup page over Wi-Fi: starts on a button press, stops after 5 minutes idle, per-device password.
+- Local setup page over Wi-Fi: starts on a button press, stops after 5 minutes idle. Sets Wi-Fi details only; no password.
 - Cloud: device list, level history, threshold alerts, subscription state.
 - Configuration changes and firmware updates are delivered at the next report.
 - Per-device keys; DTLS on every cloud exchange; signed firmware and encrypted flash.

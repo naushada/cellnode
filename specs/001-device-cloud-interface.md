@@ -117,6 +117,8 @@ its definition is published so third-party servers can use it.
 | 1 | Awake window | RW | Integer, s | 10; 5 to 120 |
 | 2 | Longest retry wait | RW | Integer, s | 21600; 900 to 86400 |
 | 3 | Sensor type, one value per sensor input | RW | Integer, multiple | 0 none; 1 ultrasonic; 2 radar; 3 pressure |
+| 4 | Setup network name | RW | String | `cellnode-<serial>`; 1 to 32 bytes |
+| 5 | Setup network password | W | String | empty (OWE); otherwise 8 to 63 characters |
 
 | ID | Requirement | Verify |
 |---|---|---|
