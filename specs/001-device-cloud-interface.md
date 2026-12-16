@@ -1,6 +1,6 @@
 # 001: Device-to-cloud interface
 
-Status: **Approved** · Version 1.1 · 2026-12-16
+Status: **Approved** · Version 1.2 · 2026-12-16
 
 ## 1. Scope
 
@@ -149,12 +149,14 @@ separately and take priority.
 | ID | Requirement | Verify |
 |---|---|---|
 | IF-RST-01 | The server MUST be able to start a factory reset (`/3/0/5`), and so MUST the physical button. | T |
-| IF-RST-02 | A reset MUST delete all changed settings, including network details, server settings and saved sessions, then reboot and apply the Lua defaults. | T |
+| IF-RST-02 | A reset MUST delete all changed settings, including network details, server settings and saved sessions, then reboot and apply the Lua defaults. The one exception is the current bootstrap key and identity for the default server, which MUST be kept. | T |
 | IF-RST-03 | A reset MUST NOT delete factory data: serial, device key, default server address and hardware calibration. | T |
 | IF-RST-04 | The device MUST answer the reset command before it reboots. | T |
 | IF-RST-05 | Our server MUST ask for confirmation before queuing a reset, warning that network details will be lost. | T |
 
 ## 12. Open items
+
+Version 1.2 (2026-12-16): IF-RST-02 keeps the rotated bootstrap key (spec 002).
 
 Version 1.1 (2026-12-16): added IF-SET-06 and IF-QUE-07; limited IF-REG-01, IF-REG-06 and IF-SET-02 to
 match.

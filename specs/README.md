@@ -12,6 +12,4 @@ Design and implementation follow the specs.
 
 | # | Spec | Status |
 |---|---|---|
-| 001 | [Device-to-cloud interface](001-device-cloud-interface.md) | Approved 1.1 |
-| 002 | [Registration, ownership and configuration](002-registration-ownership-configuration.md) | Draft |
-| 008 | [Mechanical and environmental](008-mechanical-environmental.md) | Draft |
+| 001 | [Device-to-cloud interface](001-device-cloud-interface.md) | Approved 1.2 |
