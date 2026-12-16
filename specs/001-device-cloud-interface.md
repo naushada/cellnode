@@ -118,7 +118,7 @@ its definition is published so third-party servers can use it.
 | 2 | Longest retry wait | RW | Integer, s | 21600; 900 to 86400 |
 | 3 | Sensor type, one value per sensor input | RW | Integer, multiple | 0 none; 1 ultrasonic; 2 radar; 3 pressure |
 | 4 | Setup network name | RW | String | `cellnode-<serial>`; 1 to 32 bytes |
-| 5 | Setup network password | W | String | empty (OWE); otherwise 8 to 63 characters |
+| 5 | Setup network password | W | String | factory setup password; 8 to 63 characters |
 | 6 | Measure interval | RW | Integer, s | 900; 60 to 21600 |
 
 | ID | Requirement | Verify |
@@ -153,7 +153,7 @@ separately and take priority.
 |---|---|---|
 | IF-RST-01 | The server MUST be able to start a factory reset (`/3/0/5`), and so MUST the physical button. | T |
 | IF-RST-02 | A reset MUST delete all changed settings, including network details, server settings and saved sessions, then reboot and apply the Lua defaults. The one exception is the current bootstrap key and identity for the default server, which MUST be kept. | T |
-| IF-RST-03 | A reset MUST NOT delete factory data: serial, device key, default server address and hardware calibration. | T |
+| IF-RST-03 | A reset MUST NOT delete factory data: serial, device key, setup password, default server address and hardware calibration. | T |
 | IF-RST-04 | The device MUST answer the reset command before it reboots. | T |
 | IF-RST-05 | Our server MUST ask for confirmation before queuing a reset, warning that network details will be lost. | T |
 

@@ -19,4 +19,5 @@ We are in the **spec phase**. Specs have no version numbers or tags; git history
 | 002 | [Registration, ownership and configuration](002-registration-ownership-configuration.md) | Refinement |
 | 003 | [Measurement, reporting, power and network](003-measurement-power-network.md) | Refinement |
 | 004 | [Security, keys and firmware update](004-security-keys-firmware-update.md) | Refinement |
+| 005 | [Button, indicator and local setup page](005-local-setup-page.md) | Refinement |
 | 008 | [Mechanical and environmental](008-mechanical-environmental.md) | Refinement |

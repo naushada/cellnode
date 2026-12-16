@@ -38,7 +38,7 @@ sensor or tank.
 | SEC-05 | SEC-01 to SEC-04 MUST be set before the production registration (PRV-05), and checked on every unit. | T, R |
 | SEC-06 | DTLS MUST end in the microcontroller. The modem and Ethernet controller only carry encrypted data. | R, T |
 | SEC-07 | Keys, passwords and session secrets MUST NOT appear in logs, crash data or any LwM2M read. | T, R |
-| SEC-08 | No production device may hold a shared secret, default password or remote shell. | R |
+| SEC-08 | No production device may hold a secret or password shared with other devices, or a remote shell. | R |
 | SEC-09 | The device MUST listen on a WAN link only for its configured servers. No other service is open. | T |
 | SEC-10 | Random numbers for keys and DTLS MUST come from a hardware source that is active when they are drawn. | R, B |
 | SEC-11 | The locks in SEC-01, SEC-02 and SEC-04 apply to production only. Development boards MUST stay reflashable over USB, and the build MUST offer a separate unlocked flavor that never burns eFuses. | R, B |

@@ -16,8 +16,11 @@ Verification: **T** automated test, **B** bench test, **R** review.
 | PRV-01 | Each device MUST get a unique serial, PSK identity and key, written at manufacture. | T, R |
 | PRV-02 | Factory data MUST also hold the default bootstrap server address and hardware calibration, and survive reset and update. | T |
 | PRV-03 | Keys MUST be random per device, stored encrypted, never printed, logged or derived from the serial. | R, T |
-| PRV-04 | The label MUST carry the serial. No key or password is printed. | R |
+| PRV-04 | The label MUST carry the serial and a QR code that joins the setup network, with its name and password also in text. No device key is printed. | R, B |
 | PRV-05 | A device MUST NOT leave production until it has registered once with a test or production server. | R |
+| PRV-06 | Each device MUST get its own setup password of at least 12 random characters *(provisional)*, not derived from the serial or any key. | T, R |
+| PRV-07 | Per-unit factory data MUST be supplied to the flashing tool as a Lua file, stored encrypted on the device, and used the same way in development and production. It MUST NOT be part of the firmware image or any repository. | T, R |
+| PRV-08 | The setup password MUST be kept, encrypted, with the factory records, so a label can be reprinted. | R |
 
 ## 3. First registration
 
@@ -40,12 +43,11 @@ Verification: **T** automated test, **B** bench test, **R** review.
 
 | ID | Requirement | Verify |
 |---|---|---|
-| WEB-01 | A button press MUST start the device's own Wi-Fi and setup page, which stop after 5 minutes idle. By default the network has no password and uses OWE encryption. | T, B |
+| WEB-01 | A button press MUST start the device's own Wi-Fi and setup page, which stop after 5 minutes idle. The network MUST use WPA2 or WPA3 with the setup password. It is never open. | T, B |
 | WEB-02 | The page MUST let the user choose a Wi-Fi network and enter its password, and show whether the server was reached. | T, B |
 | WEB-03 | The page MUST NOT show stored passwords or keys, or offer server settings. | T |
 | WEB-06 | The page MUST also allow a signed firmware file to be uploaded (spec 004, UPD-14 to UPD-18). | T |
-| WEB-04 | The device's network name (default `cellnode-<serial>`) and password (default empty) MUST be settings with Lua defaults that the server can change. A set password uses WPA2 or WPA3 instead of OWE. | T |
-| WEB-05 | A long button press *(provisional: 10 s)* MUST start the setup network open and unencrypted, for phones that cannot join OWE, and the page MUST warn of this. It does not change stored settings. | T, B |
+| WEB-04 | The network name (default `cellnode-<serial>`) and password (default: the factory setup password) MUST be settings that the server can change. An empty password MUST be rejected. A factory reset restores both. | T |
 
 ## 5. Keys and rotation
 
@@ -73,7 +75,5 @@ the key from the identity. The bootstrap server issues the separate device manag
 
 ## 7. Open items
 
-1. What else the local setup page shows (spec 5).
-2. Test OWE on the chosen chip's own network (ESP-IDF offers it in OWE-only mode) with real Android and iPhone
-   models.
-3. How factory data is written and who holds the key records at the manufacturer.
+1. Test that the label's QR code joins the network on real Android and iPhone models.
+2. How factory data is written and who holds the key records at the manufacturer.

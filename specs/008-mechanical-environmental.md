@@ -17,7 +17,8 @@ Verification: **L** lab test, **B** bench test, **P** pilot site, **R** review.
 | ME-INS-02 | One person MUST be able to install it in 15 minutes with common hand tools. | P |
 | ME-INS-03 | It MUST mount on plastic and concrete tanks, using a strap, clamp or bracket. | P, R |
 | ME-INS-04 | Removing a tank lid for cleaning and refitting it MUST NOT need tools for the device or lose calibration. | P |
-| ME-INS-05 | The device MUST carry its serial number, readable after outdoor ageing. | L, R |
+| ME-INS-05 | The device MUST carry its serial number and setup QR code (PRV-04), readable after outdoor ageing. A copy MUST also come in the box. | L, R |
+| ME-INS-06 | The button and indicator (spec 005) MUST be usable on the mounted device without opening the case. | L, P |
 
 ## 3. Sensor module
 
