@@ -25,10 +25,13 @@ Verification: **T** automated test, **B** bench measurement, **P** pilot site, *
 
 | ID | Requirement | Verify |
 |---|---|---|
-| RPT-01 | Scheduled reports follow the report interval (IF-DAT-03). | T |
+| RPT-01 | Scheduled reports follow the report mode and interval (IF-DAT-03). Each MUST carry a reading taken for it or within the measure interval. | T |
 | RPT-02 | Crossing a high or low threshold MUST send a report (IF-DAT-04). | T |
 | RPT-03 | A threshold MUST NOT report again until the level has moved back by 5 percent *(provisional)*. | T |
 | RPT-04 | A new sensor fault, a recovery and a low battery MUST each be reported once. | T |
+| RPT-05 | In on-change mode each measurement MUST be compared with the last reported level, and reported if it differs by the change amount or more. | T |
+| RPT-06 | In periodic mode with an interval shorter than the measure interval, the device MUST measure at the report interval. | T |
+| RPT-07 | Threshold, fault and low-battery reports MUST be sent in both modes. | T |
 
 ## 4. Network
 
@@ -75,9 +78,20 @@ Verification: **T** automated test, **B** bench measurement, **P** pilot site, *
 Two years is about 7,700 mAh, or 11,100 mAh with a 30% reserve, against 12,000 mAh fitted. Threshold reports
 and weak signal add to it.
 
+**Shorter intervals on battery** *(estimates with the modem off between reports)*
+
+| Report every | Battery life |
+|---|---|
+| 6 h | over 2 years |
+| 1 h | about 9 months |
+| 30 min | about 4.5 months |
+
+PWR-01 applies to the default settings only. On-change reports add to the budget. A change is noticed only at
+the next measurement. Intervals of 1 and 5 minutes are for mains devices.
+
 ## 7. Open items
 
-1. Confirm the budget on the bench. If it is exceeded, lengthen the measure interval.
+1. Confirm the budget on the bench, including how often the level changes by the change amount at real sites.
 2. Level accuracy buyers need (MEA-04).
 3. Mounting offset: is it a setting, and where is it entered?
 4. Whether two cells fit the case design in spec 008.

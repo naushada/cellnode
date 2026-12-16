@@ -69,10 +69,10 @@ measurement, **R** review.
 |---|---|---|
 | IF-DAT-01 | Readings MUST be sent with the LwM2M Send operation as SenML CBOR. | T, I |
 | IF-DAT-02 | Each report MUST hold fill percent, level, battery, signal and the time of measurement. | T |
-| IF-DAT-03 | The device reports at the configured report interval, default 21600 s (4 a day) *(provisional)*, at a random offset so devices do not report together. | T |
+| IF-DAT-03 | In on-change mode (the default) the device reports when the level changes by the change amount, and at least every 21600 s. In periodic mode it reports every report interval. Scheduled reports are offset randomly so devices do not report together. | T |
 | IF-DAT-04 | The device MUST also report when the level crosses the high or low threshold. | T |
 | IF-DAT-05 | A reading not acknowledged by the server MUST be kept and sent later, oldest first, with its original time. | T |
-| IF-DAT-06 | The device MUST hold at least 7 days of unsent readings *(provisional)*, dropping the oldest first. | T |
+| IF-DAT-06 | The device MUST hold at least 7 days of unsent scheduled readings at intervals of 1800 s or more, and 24 hours at shorter ones *(provisional)*, dropping the oldest first. | T |
 | IF-DAT-07 | The server sets device time through `/3/0/13`. Readings taken before time is set MUST be sent with relative SenML time. | T |
 | IF-DAT-08 | The server MUST accept a repeated report without storing it twice. | T |
 | IF-DAT-09 | The device MUST detect a missing or faulty sensor, report it as a fault, and not send a level for it. | T, B |
@@ -113,13 +113,15 @@ its definition is published so third-party servers can use it.
 
 | Resource | Name | Access | Type | Default and range *(provisional)* |
 |---|---|---|---|---|
-| 0 | Report interval | RW | Integer, s | 21600; 900 to 604800 |
+| 0 | Report interval (periodic mode) | RW | Integer, s | 21600; one of 60, 300, 1800, 3600, 21600. 60 and 300 on mains only |
 | 1 | Awake window | RW | Integer, s | 10; 5 to 120 |
 | 2 | Longest retry wait | RW | Integer, s | 21600; 900 to 86400 |
 | 3 | Sensor type, one value per sensor input | RW | Integer, multiple | 0 none; 1 ultrasonic; 2 radar; 3 pressure |
 | 4 | Setup network name | RW | String | `cellnode-<serial>`; 1 to 32 bytes |
 | 5 | Setup network password | W | String | factory setup password; 8 to 63 characters |
 | 6 | Measure interval | RW | Integer, s | 900; 60 to 21600 |
+| 7 | Report mode | RW | Integer | 0 on-change (default); 1 periodic |
+| 8 | Change amount (on-change mode) | RW | Integer, percent of tank height | 5; 1 to 50 |
 
 | ID | Requirement | Verify |
 |---|---|---|
@@ -129,6 +131,8 @@ its definition is published so third-party servers can use it.
 | IF-SET-04 | A threshold crossing (IF-DAT-04) MUST wake the link before the next contact is due. | T, B |
 | IF-SET-05 | A changed lifetime or interval MUST take effect before the device sleeps again, and the server is told the new lifetime in an Update. | T |
 | IF-SET-06 | A mains-powered device MUST stay reachable, sending keep-alives often enough that the server can send to it at any time. It MUST report its power source in `/3/0/6`, and a change of source MUST update the registration mode. | T, B |
+| IF-SET-07 | A battery device MUST reject a report interval of 60 or 300 s with 4.00. | T |
+| IF-SET-08 | A mains device that changes to battery with such an interval MUST use 1800 s, keep the stored setting, and report the value in use. | T |
 
 ## 10. Command queue (our server)
 
