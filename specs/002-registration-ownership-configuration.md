@@ -43,6 +43,7 @@ Verification: **T** automated test, **B** bench test, **R** review.
 | WEB-01 | A button press MUST start the device's own Wi-Fi and setup page, which stop after 5 minutes idle. By default the network has no password and uses OWE encryption. | T, B |
 | WEB-02 | The page MUST let the user choose a Wi-Fi network and enter its password, and show whether the server was reached. | T, B |
 | WEB-03 | The page MUST NOT show stored passwords or keys, or offer server settings. | T |
+| WEB-06 | The page MUST also allow a signed firmware file to be uploaded (spec 004, UPD-14 to UPD-18). | T |
 | WEB-04 | The device's network name (default `cellnode-<serial>`) and password (default empty) MUST be settings with Lua defaults that the server can change. A set password uses WPA2 or WPA3 instead of OWE. | T |
 | WEB-05 | A long button press *(provisional: 10 s)* MUST start the setup network open and unencrypted, for phones that cannot join OWE, and the page MUST warn of this. It does not change stored settings. | T, B |
 
