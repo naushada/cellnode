@@ -27,13 +27,13 @@ No prices, costs or margins are stored in this repo.
 | Layer | Version 1 | Later |
 |---|---|---|
 | DTLS | 1.2 with Connection ID (RFC 9146), mbedTLS | 1.3 (RFC 9147) once a suitable library is chosen |
-| LwM2M | 1.2.x (confirm the exact version; 2.0 not found as released) | 2.0 after publication |
+| LwM2M | 1.1.1 (decided 2026-12-16) | 1.2, then 2.0 after publication |
 
 - DTLS 1.3: mbedTLS does not support it yet (https://github.com/Mbed-TLS/mbedtls/issues/10982).
   wolfSSL does, but is GPLv3 or commercial; GPLv3 conflicts with locked, signed firmware on consumer devices.
 - The DTLS session is saved across sleep and modem power-off, so a report needs no new handshake.
-- The `iot` server is LwM2M 1.1.1 only (decision D1), and no Connection ID support was found in its
-  DTLS adapter or tinydtls headers. `cellnode-cloud` needs both added.
+- The `iot` server is LwM2M 1.1.1 (decision D1), matching version 1. No Connection ID support was found in its
+  DTLS adapter or tinydtls headers, so `cellnode-cloud` needs it added.
 
 ## 3. Requirements for version 1
 
@@ -50,7 +50,7 @@ No prices, costs or margins are stored in this repo.
   per site and selected by configuration.
 - Firmware reports its version and supported object versions at registration.
 - The server address and keys are settings; the device can register to any server that meets the published
-  requirements (LwM2M 1.2.x, DTLS 1.2 with per-device key, published object definitions).
+  requirements (LwM2M 1.1.1, DTLS 1.2 with per-device key, published object definitions).
 - A change of server is started by the owner; a factory reset restores the default server.
 
 ### Network (WAN) priority
@@ -140,7 +140,7 @@ Each phase starts only when the previous one passes its test.
 | Certification delay or cost | Check in Phase 0; use pre-certified modules |
 | Heat on a rooftop damages the battery | Choose chemistry and case for it |
 | Saved DTLS session cannot be restored after sleep | Prove it in Phase 1 before other firmware work |
-| `iot` server needs major change for LwM2M 1.2 and Connection ID | Size it in Phase 1 |
+| `iot` server needs major change for Connection ID | Size it in Phase 1 |
 
 ## 8. Open items for Phase 0
 

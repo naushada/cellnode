@@ -28,7 +28,7 @@ Verification: **T** automated test, **B** bench test, **R** review.
 |---|---|---|
 | REG-01 | On first power-up the device MUST bootstrap from the default address and store the server settings it receives. | T |
 | REG-02 | The device MUST NOT hold or send any customer identifier. The server derives the customer from the device's identity. | T, R |
-| REG-03 | An unclaimed device MUST behave normally, using default settings. | T |
+| REG-03 | A device given no management server by the bootstrap server MUST keep measuring, try bootstrap again as in IF-ERR-01 and after a button press, and show on the setup page that it is not yet assigned. | T |
 | REG-04 | If the stored server cannot be reached for 7 days *(provisional)*, the device MUST try bootstrap again and keep the stored settings if that fails. | T |
 
 ## 4. Changing the server

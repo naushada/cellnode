@@ -9,7 +9,7 @@ ownership and settings layers are in spec 002; power and network choice in 003; 
 in 004.
 
 References: RFC 7252 (CoAP), RFC 7959 (block-wise), RFC 6347 (DTLS 1.2), RFC 9146 (Connection ID),
-RFC 8428 (SenML), OMA LwM2M 1.2 Core and Transport, and the OMA object registry.
+RFC 8428 (SenML), OMA LwM2M 1.1.1 Core and Transport, and the OMA object registry.
 
 Verification: **T** automated test, **I** interoperability test against Eclipse Leshan, **B** bench
 measurement, **R** review.
@@ -33,7 +33,7 @@ measurement, **R** review.
 
 | ID | Requirement | Verify |
 |---|---|---|
-| IF-REG-01 | The device MUST register with `lwm2m=1.2`, its serial as endpoint name, UDP binding, and queue mode when on battery. A mains-powered device MUST register without queue mode. | T, I |
+| IF-REG-01 | The device MUST register with `lwm2m=1.1`, its serial as endpoint name, UDP binding, and queue mode when on battery. A mains-powered device MUST register without queue mode. | T, I |
 | IF-REG-02 | The registration MUST list every object instance, with the object version where it is not 1.0. | T, I |
 | IF-REG-03 | The device MUST report firmware version (`/3/0/3`), model (`/3/0/1`) and hardware version (`/3/0/18`). | T, I |
 | IF-REG-04 | The registration lifetime (`/1/0/1`) MUST be settable by the server, from 900 to 604800 s, default 86400 s *(provisional)*. The device MUST send an Update at each wake and register again if the server no longer knows it. | T |
@@ -45,7 +45,7 @@ measurement, **R** review.
 
 | Object | Use | Resources |
 |---|---|---|
-| 0 Security, 1 Server | Server address, keys, lifetime | As the LwM2M core requires |
+| 0 Security, 1 Server (1.1) | Server address, keys, lifetime | As the LwM2M core requires |
 | 3 Device (1.3) | Identity and health | 1, 3, 18 identity; 9 battery %; 7 voltage; 13 current time; plus mandatory 4, 11, 16 |
 | 4 Connectivity Monitoring (1.3) | Link in use | 0 bearer; 1 available; 2 signal dBm; 4 IP address |
 | 5 Firmware Update (1.2) | Updates | See spec 004 |
@@ -170,7 +170,7 @@ separately and take priority.
 
 Close these before building the parts they affect.
 
-1. Does Eclipse Leshan support everything above, including Connection ID and LwM2M 1.2? Check before approval.
+1. Does Eclipse Leshan support everything above, including Connection ID and LwM2M 1.1.1? Check before approval.
 2. Largest report that fits one datagram on the chosen modem; block-wise is needed above it.
 3. Register the cellnode Settings object with OMA: process and cost.
 4. How a sensor fault is reported: Device error code (`/3/0/11`) or the Filling level quality indicator.
