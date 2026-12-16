@@ -107,14 +107,13 @@ tank sensor -> ESP32-C3/C6 -> Ethernet | Wi-Fi | Cat-1 bis -> CoAP/DTLS (LwM2M) 
 | SIM | M2M SIM, soldered or holder |
 | Ethernet | SPI controller (W5500 class) with socket, power switched |
 | Sensor | Plug-in module: ultrasonic or radar (plastic tanks), pressure (concrete tanks and sumps) |
-| Battery | See below |
+| Battery | 2 × LiFePO4 32700, 6000 mAh |
 | Case | Weatherproof, for a rooftop |
 | Board | Our own two or four layer PCB |
 
-**Battery estimate (to be measured):** 4 reports of 30 s at 150 mA is 5 mAh a day; sleep at 30 µA adds
-0.7 mAh. Two years is about **4,200 mAh**, or about 6,000 mAh with a 30% reserve. **One 2600 mAh cell is not
-enough.** Options: two larger cells, a primary lithium cell with a capacitor for transmit peaks, or fewer
-reports. Threshold reports and sensor current add to this.
+**Battery:** two LiFePO4 32700 cells in parallel (12,000 mAh at 3.2 V), with a booster for the modem. The
+estimate is 10.6 mAh a day with checks every 15 minutes, so 2 years needs about 11,100 mAh with a 30%
+reserve (spec 003). To be measured.
 
 ## 6. Phases
 

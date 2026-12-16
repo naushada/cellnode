@@ -81,7 +81,7 @@ measurement, **R** review.
 
 | ID | Requirement | Verify |
 |---|---|---|
-| IF-ERR-01 | After a failed exchange the device MUST wait longer each time, with random delay, up to 6 hours *(provisional)*. | T |
+| IF-ERR-01 | After a failed exchange the device MUST wait longer each time, with random delay, up to the longest retry wait setting. A network that refuses the device is covered in spec 003. | T |
 | IF-ERR-02 | Failures MUST NOT stop measurement or threshold checks. | T |
 | IF-ERR-03 | No server response may leave the device permanently unable to reach a server. A factory reset to the default server MUST always work. | T, R |
 
@@ -119,6 +119,7 @@ its definition is published so third-party servers can use it.
 | 3 | Sensor type, one value per sensor input | RW | Integer, multiple | 0 none; 1 ultrasonic; 2 radar; 3 pressure |
 | 4 | Setup network name | RW | String | `cellnode-<serial>`; 1 to 32 bytes |
 | 5 | Setup network password | W | String | empty (OWE); otherwise 8 to 63 characters |
+| 6 | Measure interval | RW | Integer, s | 900; 60 to 21600 |
 
 | ID | Requirement | Verify |
 |---|---|---|
