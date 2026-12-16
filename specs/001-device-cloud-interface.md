@@ -1,6 +1,6 @@
 # 001: Device-to-cloud interface
 
-Status: **Approved** · Version 1.2 · 2026-12-16
+Status: **Refinement** · 2026-12-16
 
 ## 1. Scope
 
@@ -156,12 +156,7 @@ separately and take priority.
 
 ## 12. Open items
 
-Version 1.2 (2026-12-16): IF-RST-02 keeps the rotated bootstrap key (spec 002).
-
-Version 1.1 (2026-12-16): added IF-SET-06 and IF-QUE-07; limited IF-REG-01, IF-REG-06 and IF-SET-02 to
-match.
-
-Approved with these open. Close them before building the parts they affect.
+Close these before building the parts they affect.
 
 1. Does Eclipse Leshan support everything above, including Connection ID and LwM2M 1.2? Check before approval.
 2. Largest report that fits one datagram on the chosen modem; block-wise is needed above it.
